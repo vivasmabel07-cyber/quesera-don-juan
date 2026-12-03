@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+
+    <style>
+        .reportes-contenido {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reportes-portada {
+            background: linear-gradient(135deg, #284b36, #496b4c);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 26px;
+        }
+
+        .reportes-portada h1 {
+            margin: 0 0 10px;
+            font-size: 29px;
+        }
+
+        .reportes-portada p {
+            margin: 0;
+            line-height: 1.7;
+            color: #f4eee3;
+        }
+
+        .reportes-titulo {
+            color: #493326;
+            font-size: 22px;
+            margin: 28px 0 8px;
+        }
+
+        .reportes-descripcion {
+            color: #755239;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .reportes-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .reporte-tarjeta {
+            background: white;
+            border: 1px solid #e6dac8;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(73, 51, 38, 0.05);
+        }
+
+        .reporte-tarjeta-superior {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .reporte-icono {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #f2e8d8;
+            font-size: 24px;
+        }
+
+        .reporte-tarjeta h3 {
+            margin: 0;
+            color: #493326;
+            font-size: 17px;
+        }
+
+        .reporte-tarjeta p {
+            color: #755239;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 8px 0 0;
+        }
+
+        .reporte-numero {
+            display: block;
+            font-size: 30px;
+            font-weight: 700;
+            color: #284b36;
+            overflow-wrap: anywhere;
+        }
+
+        .reporte-etiqueta {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+            color: #755239;
+        }
+
+        .reporte-panel {
+            background: white;
+            border: 1px solid #e6dac8;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 25px;
+        }
+
+        .reporte-panel h2 {
+            margin: 0 0 12px;
+            color: #493326;
+            font-size: 21px;
+        }
+
+        .reporte-panel p {
+            color: #755239;
+            line-height: 1.7;
+        }
+
+        .reporte-lista {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .reporte-lista-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            background: #fffdf9;
+            border: 1px solid #eee4d8;
+            border-radius: 10px;
+        }
+
+        .reporte-lista-item span {
+            font-size: 22px;
+        }
+
+        .reporte-lista-item strong {
+            display: block;
+            color: #493326;
+            margin-bottom: 5px;
+        }
+
+        .reporte-lista-item small {
+            color: #755239;
+            line-height: 1.5;
+        }
+
+        .reporte-aviso {
+            background: #f8f2e7;
+            border-left: 5px solid #755239;
+            padding: 17px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            color: #493326;
+            line-height: 1.7;
+        }
+
+        .reporte-actualizacion {
+            color: #496b4c;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+        /* ALERTAS DE INVENTARIO */
+.alertas-inventario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.alerta-resumen {
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e6dac8;
+    background: #fff;
+}
+
+.alerta-resumen h3 {
+    margin: 0 0 10px;
+    color: #493326;
+    font-size: 16px;
+}
+
+.alerta-resumen strong {
+    display: block;
+    font-size: 28px;
+}
+
+.alerta-resumen.agotado {
+    background: #fff0ef;
+    border-color: #e7aaa5;
+}
+
+.alerta-resumen.agotado strong {
+    color: #b42318;
+}
+
+.alerta-resumen.pocas-unidades {
+    background: #fff8e8;
+    border-color: #ead29b;
+}
+
+.alerta-resumen.pocas-unidades strong {
+    color: #946200;
+}
+
+.alerta-productos-lista {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.alerta-producto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #e6dac8;
+    background: #fff;
+}
+
+.alerta-producto strong {
+    display: block;
+    color: #493326;
+    overflow-wrap: anywhere;
+}
+
+.alerta-producto small {
+    display: block;
+    margin-top: 5px;
+    color: #755239;
+}
+
+.alerta-etiqueta {
+    flex-shrink: 0;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.alerta-etiqueta.agotado {
+    background: #fce0dd;
+    color: #a32118;
+}
+
+.alerta-etiqueta.pocas-unidades {
+    background: #ffedbd;
+    color: #805600;
+}
+
+.alerta-sin-problemas {
+    padding: 18px;
+    border-radius: 10px;
+    background: #edf7ed;
+    border: 1px solid #b9d9b9;
+    color: #284b36;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .alertas-inventario {
+        grid-template-columns: 1fr;
+    }
+
+    .alerta-producto {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+        .reportes-pie {
+            text-align: center;
+            color: #755239;
+            font-size: 13px;
+            padding: 25px 10px;
+        }
+
+        @media (max-width: 800px) {
+            .reportes-tarjetas {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .reportes-portada {
+                padding: 22px;
+            }
+
+            .reportes-portada h1 {
+                font-size: 24px;
+            }
+
+            .reporte-panel {
+                padding: 18px;
+            }
+
+            .reporte-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">🧀</span>
+            <span>Quesera Don Juan</span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">🏠 Inicio</a>
+            <a href="productos.html">🧀 Productos</a>
+            <a href="inventario.html">📦 Inventario</a>
+            <a href="produccion.html">🥛 Producción</a>
+            <a href="ventas.html">💰 Ventas</a>
+            <a href="contactos.html">👥 Contactos</a>
+            <a class="activo" href="reportes.html">📊 Reportes</a>
+            <a href="nosotros.html">ℹ️ Nosotros</a>
+        </nav>
+    </aside>
+
+    <main class="contenido-principal">
+        <div class="reportes-contenido">
+
+            <section class="reportes-portada">
+                <h1>Reportes y resumen general</h1>
+                <p>
+                    Consulta los datos registrados de productos,
+                    inventario, ventas, producción y contactos
+                    de la Quesera Don Juan.
+                </p>
+                <p class="reporte-actualizacion">
+                    Los indicadores se actualizan al abrir esta página.
+                </p>
+            </section>
+
+            <!-- INVENTARIO -->
+            <section>
+                <h2 class="reportes-titulo">Resumen del inventario</h2>
+                <p class="reportes-descripcion">
+                    Información calculada a partir de los productos
+                    guardados en tu aplicación.
+                </p>
+
+                <div class="reportes-tarjetas">
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">🧀</div>
+                            <div>
+                                <h3>Productos registrados</h3>
+                                <p>Productos guardados en el catálogo.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-productos">0</strong>
+                        <span class="reporte-etiqueta">Total de productos</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">📦</div>
+                            <div>
+                                <h3>Unidades disponibles</h3>
+                                <p>Unidades existentes según el inventario.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-unidades">0</strong>
+                        <span class="reporte-etiqueta">Total de unidades</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">💵</div>
+                            <div>
+                                <h3>Valor del inventario</h3>
+                                <p>Valor estimado de las existencias actuales.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="valor-inventario">$0</strong>
+                        <span class="reporte-etiqueta">Cantidad disponible × precio registrado</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">⚠️</div>
+                            <div>
+                                <h3>Productos agotados</h3>
+                                <p>Productos que actualmente tienen cero unidades.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="productos-agotados">0</strong>
+                        <span class="reporte-etiqueta">Productos sin existencias</span>
+                    </article>
+
+                </div>
+            </section>
+            <!-- ALERTAS DE INVENTARIO -->
+<section class="reporte-panel">
+    <h2>⚠️ Alertas de inventario</h2>
+    <p>
+        Revisa los productos agotados y los que necesitan reposición.
+        Se considera que hay pocas unidades cuando quedan 5 o menos.
+    </p>
+
+    <div class="alertas-inventario">
+        <article class="alerta-resumen agotado">
+            <h3>🔴 Productos agotados</h3>
+            <strong id="alertas-agotados">0</strong>
+            <small>Productos sin existencias</small>
+        </article>
+
+        <article class="alerta-resumen pocas-unidades">
+            <h3>🟡 Pocas unidades</h3>
+            <strong id="alertas-pocas-unidades">0</strong>
+            <small>Productos con 1 a 5 unidades</small>
+        </article>
+    </div>
+
+    <div id="lista-alertas-inventario" class="alerta-productos-lista">
+        <p>Consultando el inventario...</p>
+    </div>
+</section>
+
+            <!-- VENTAS -->
+            <section>
+                <h2 class="reportes-titulo">Resumen de ventas</h2>
+                <p class="reportes-descripcion">
+                    Totales de las ventas que han quedado guardadas
+                    en el sistema.
+                </p>
+
+                <div class="reportes-tarjetas">
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">🛒</div>
+                            <div>
+                                <h3>Ventas realizadas</h3>
+                                <p>Número de operaciones registradas.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="cantidad-ventas">0</strong>
+                        <span class="reporte-etiqueta">Total de ventas</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">💰</div>
+                            <div>
+                                <h3>Ingresos por ventas</h3>
+                                <p>Suma de los valores de las ventas registradas.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-ventas">$0</strong>
+                        <span class="reporte-etiqueta">Valor acumulado de ventas</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- PRODUCCIÓN -->
+            <section>
+                <h2 class="reportes-titulo">Resumen de producción</h2>
+                <p class="reportes-descripcion">
+                    Control de los registros guardados en el módulo
+                    de producción.
+                </p>
+
+                <div class="reportes-tarjetas">
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">🥛</div>
+                            <div>
+                                <h3>Producciones registradas</h3>
+                                <p>Registros de producción guardados.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-producciones">0</strong>
+                        <span class="reporte-etiqueta">Total de registros</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- CONTACTOS -->
+            <section>
+                <h2 class="reportes-titulo">Resumen de contactos</h2>
+                <p class="reportes-descripcion">
+                    Clientes y proveedores guardados en el directorio.
+                </p>
+
+                <div class="reportes-tarjetas">
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">👥</div>
+                            <div>
+                                <h3>Total de contactos</h3>
+                                <p>Todos los contactos registrados.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-contactos">0</strong>
+                        <span class="reporte-etiqueta">Clientes y proveedores</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">🧑</div>
+                            <div>
+                                <h3>Clientes</h3>
+                                <p>Contactos clasificados como clientes.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-clientes">0</strong>
+                        <span class="reporte-etiqueta">Clientes registrados</span>
+                    </article>
+
+                    <article class="reporte-tarjeta">
+                        <div class="reporte-tarjeta-superior">
+                            <div class="reporte-icono">🚚</div>
+                            <div>
+                                <h3>Proveedores</h3>
+                                <p>Contactos clasificados como proveedores.</p>
+                            </div>
+                        </div>
+                        <strong class="reporte-numero" id="total-proveedores">0</strong>
+                        <span class="reporte-etiqueta">Proveedores registrados</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <section class="reporte-panel">
+                <h2>Información del sistema</h2>
+                <p>
+                    Este resumen lee los registros guardados en el navegador
+                    por los módulos de la aplicación.
+                </p>
+
+                <div class="reporte-lista">
+                    <div class="reporte-lista-item">
+                        <span>🧀</span>
+                        <div>
+                            <strong>Productos</strong>
+                            <small>Cuenta los productos registrados en el catálogo.</small>
+                        </div>
+                    </div>
+
+                    <div class="reporte-lista-item">
+                        <span>📦</span>
+                        <div>
+                            <strong>Inventario</strong>
+                            <small>Calcula las unidades y el valor de las existencias.</small>
+                        </div>
+                    </div>
+
+                    <div class="reporte-lista-item">
+                        <span>🛒</span>
+                        <div>
+                            <strong>Ventas</strong>
+                            <small>Suma los importes guardados en cada venta.</small>
+                        </div>
+                    </div>
+
+                    <div class="reporte-lista-item">
+                        <span>🥛</span>
+                        <div>
+                            <strong>Producción</strong>
+                            <small>Cuenta los registros de producción guardados.</small>
+                        </div>
+                    </div>
+
+                    <div class="reporte-lista-item">
+                        <span>👥</span>
+                        <div>
+                            <strong>Contactos</strong>
+                            <small>Cuenta los clientes y proveedores registrados.</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="reporte-aviso">
+                <strong>Importante:</strong>
+                el valor del inventario representa las existencias
+                multiplicadas por el precio registrado; no equivale
+                necesariamente a la ganancia del negocio. Los indicadores
+                dependen de los datos que estén guardados en este navegador.
+            </div>
+
+            <footer class="reportes-pie">
+                Quesera Don Juan · Calidad, tradición y compromiso.
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            "use strict";
+
+            function leerLista(clave) {
+                try {
+                    const datos = localStorage.getItem(clave);
+                    const lista = datos ? JSON.parse(datos) : [];
+                    return Array.isArray(lista) ? lista : [];
+                } catch (error) {
+                    console.error("No se pudieron leer los datos:", clave, error);
+                    return [];
+                }
+            }
+
+            function numero(valor) {
+                const resultado = Number(valor);
+                return Number.isFinite(resultado) ? resultado : 0;
+            }
+
+            function dinero(valor) {
+                return new Intl.NumberFormat("es-CO", {
+                    style: "currency",
+                    currency: "COP",
+                    maximumFractionDigits: 0
+                }).format(numero(valor));
+            }
+
+            function mostrar(id, valor) {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    elemento.textContent = valor;
+                }
+            }
+            function actualizarAlertasInventario(productos) {
+    const contenedor = document.getElementById("lista-alertas-inventario");
+
+    if (!contenedor) {
+        return;
+    }
+
+    const agotados = productos.filter(function (producto) {
+        return numero(producto.cantidad) <= 0;
+    });
+
+    const pocasUnidades = productos.filter(function (producto) {
+        const cantidad = numero(producto.cantidad);
+        return cantidad > 0 && cantidad <= 5;
+    });
+
+    mostrar("alertas-agotados", agotados.length);
+    mostrar("alertas-pocas-unidades", pocasUnidades.length);
+
+    // Limpiar la lista sin modificar los productos guardados.
+    contenedor.replaceChildren();
+
+    if (agotados.length === 0 && pocasUnidades.length === 0) {
+        const mensaje = document.createElement("div");
+        mensaje.className = "alerta-sin-problemas";
+        mensaje.textContent =
+            "✅ ¡Todo bien! No hay productos agotados ni con 5 unidades o menos.";
+        contenedor.appendChild(mensaje);
+        return;
+    }
+
+    function agregarProducto(producto, estaAgotado) {
+        const fila = document.createElement("div");
+        fila.className = "alerta-producto";
+
+        const informacion = document.createElement("div");
+
+        const nombre = document.createElement("strong");
+        nombre.textContent =
+            producto.nombre || producto.producto || "Producto sin nombre";
+
+        const cantidad = document.createElement("small");
+        cantidad.textContent =
+            "Cantidad disponible: " + numero(producto.cantidad);
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = "alerta-etiqueta " +
+            (estaAgotado ? "agotado" : "pocas-unidades");
+
+        etiqueta.textContent = estaAgotado
+            ? "AGOTADO"
+            : "REPONER PRONTO";
+
+        informacion.appendChild(nombre);
+        informacion.appendChild(cantidad);
+
+        fila.appendChild(informacion);
+        fila.appendChild(etiqueta);
+
+        contenedor.appendChild(fila);
+    }
+
+    agotados.forEach(function (producto) {
+        agregarProducto(producto, true);
+    });
+
+    pocasUnidades.forEach(function (producto) {
+        agregarProducto(producto, false);
+    });
+}
+
+            function actualizarReportes() {
+                const productos = leerLista("quesera_productos");
+                const ventas = leerLista("quesera_ventas");
+                const contactos = leerLista("quesera_contactos");
+                const producciones = leerLista("quesera_producciones");
+
+                const totalUnidades = productos.reduce(function (suma, producto) {
+                    return suma + Math.max(0, numero(producto.cantidad));
+                }, 0);
+                actualizarAlertasInventario(productos);
+
+                const valorInventario = productos.reduce(function (suma, producto) {
+                    return suma +
+                        Math.max(0, numero(producto.cantidad)) *
+                        Math.max(0, numero(producto.precio));
+                }, 0);
+
+                const totalVentas = ventas.reduce(function (suma, venta) {
+                    return suma + numero(venta.total);
+                }, 0);
+
+                const clientes = contactos.filter(function (contacto) {
+                    return String(contacto.tipo || "").trim().toLowerCase() === "cliente";
+                }).length;
+
+                const proveedores = contactos.filter(function (contacto) {
+                    return String(contacto.tipo || "").trim().toLowerCase() === "proveedor";
+                }).length;
+
+                const agotados = productos.filter(function (producto) {
+                    return numero(producto.cantidad) <= 0;
+                }).length;
+
+                mostrar("total-productos", productos.length);
+                mostrar("total-unidades", totalUnidades);
+                mostrar("valor-inventario", dinero(valorInventario));
+                mostrar("productos-agotados", agotados);
+
+                mostrar("cantidad-ventas", ventas.length);
+                mostrar("total-ventas", dinero(totalVentas));
+
+                mostrar("total-producciones", producciones.length);
+
+                mostrar("total-contactos", contactos.length);
+                mostrar("total-clientes", clientes);
+                mostrar("total-proveedores", proveedores);
+            }
+
+            actualizarReportes();
+
+            // Actualizar también si los datos cambian desde otra pestaña.
+            window.addEventListener("storage", actualizarReportes);
+
+            // Actualizar al regresar a esta página.
+            window.addEventListener("pageshow", actualizarReportes);
+        });
+    </script>
+</body>
+</html>

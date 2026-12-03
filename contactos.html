@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes y proveedores | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+
+    <style>
+        .contactos-contenido {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contactos-portada {
+            background: linear-gradient(135deg, #284b36, #496b4c);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .contactos-portada h1 {
+            margin: 0 0 10px;
+            font-size: 29px;
+        }
+
+        .contactos-portada p {
+            margin: 0;
+            line-height: 1.7;
+            color: #f4eee3;
+        }
+
+        .contactos-resumen {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .contactos-indicador {
+            background: white;
+            border: 1px solid #e6dac8;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .contactos-indicador span {
+            display: block;
+            color: #755239;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .contactos-indicador strong {
+            color: #284b36;
+            font-size: 28px;
+        }
+
+        .contactos-panel {
+            background: white;
+            border: 1px solid #e6dac8;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .contactos-panel h2 {
+            color: #493326;
+            margin: 0 0 10px;
+            font-size: 22px;
+        }
+
+        .contactos-ayuda {
+            color: #755239;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .contactos-formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .campo-contacto {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-contacto label {
+            color: #493326;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .campo-contacto input,
+        .campo-contacto select,
+        .campo-contacto textarea {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #d8c8b5;
+            border-radius: 8px;
+            background: #fffdf9;
+            color: #493326;
+            font: inherit;
+        }
+
+        .campo-contacto textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .campo-contacto input:focus,
+        .campo-contacto select:focus,
+        .campo-contacto textarea:focus {
+            outline: 2px solid #496b4c;
+            outline-offset: 1px;
+        }
+
+        .contacto-completo {
+            grid-column: 1 / -1;
+        }
+
+        .contactos-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .contacto-boton {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .contacto-guardar {
+            background: #284b36;
+            color: white;
+        }
+
+        .contacto-limpiar {
+            background: #f2e8d8;
+            color: #493326;
+        }
+
+        .contactos-filtros {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .contactos-filtros input,
+        .contactos-filtros select {
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #d8c8b5;
+            border-radius: 8px;
+            background: #fffdf9;
+            color: #493326;
+        }
+
+        .contactos-tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .contactos-tabla {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .contactos-tabla th,
+        .contactos-tabla td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eee4d8;
+            text-align: left;
+            color: #493326;
+            font-size: 14px;
+        }
+
+        .contactos-tabla th {
+            background: #f8f2e7;
+            color: #284b36;
+        }
+
+        .contactos-tabla td button {
+            margin: 2px;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #f2e8d8;
+            color: #493326;
+        }
+
+        .contactos-tabla td button:hover {
+            opacity: 0.8;
+        }
+
+        .contactos-mensaje {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 16px;
+            line-height: 1.5;
+        }
+
+        .contactos-mensaje.visible {
+            display: block;
+        }
+
+        .contactos-mensaje.error {
+            background: #fbe9e7;
+            color: #8a2921;
+        }
+
+        .contactos-mensaje.exito {
+            background: #e8f2e8;
+            color: #284b36;
+        }
+
+        @media (max-width: 700px) {
+            .contactos-resumen,
+            .contactos-formulario,
+            .contactos-filtros {
+                grid-template-columns: 1fr;
+            }
+
+            .contacto-completo {
+                grid-column: auto;
+            }
+
+            .contactos-portada {
+                padding: 22px;
+            }
+
+            .contactos-portada h1 {
+                font-size: 24px;
+            }
+
+            .contactos-panel {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">🧀</span>
+            <span>Quesera Don Juan</span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">🏠 Inicio</a>
+            <a href="productos.html">🧀 Productos</a>
+            <a href="inventario.html">📦 Inventario</a>
+            <a href="produccion.html">🥛 Producción</a>
+            <a href="ventas.html">💰 Ventas</a>
+            <a class="activo" href="contactos.html">👥 Contactos</a>
+            <a href="reportes.html">📊 Reportes</a>
+            <a href="nosotros.html">ℹ️ Nosotros</a>
+        </nav>
+    </aside>
+
+    <main class="contenido-principal">
+        <div class="contactos-contenido">
+
+            <section class="contactos-portada">
+                <h1>Clientes y proveedores</h1>
+                <p>
+                    Administra la información de las personas y empresas
+                    relacionadas con la Quesera Don Juan. Mantén tus
+                    contactos organizados en un solo lugar.
+                </p>
+            </section>
+
+            <section class="contactos-resumen">
+                <article class="contactos-indicador">
+                    <span>Total de contactos</span>
+                    <strong id="total-contactos">0</strong>
+                </article>
+
+                <article class="contactos-indicador">
+                    <span>Clientes y proveedores registrados</span>
+                    <strong id="resumen-contactos">0</strong>
+                </article>
+            </section>
+
+            <section class="contactos-panel">
+                <h2 id="titulo-formulario-contacto">Registrar contacto</h2>
+                <p class="contactos-ayuda">
+                    Completa los datos del cliente o proveedor.
+                    Los campos marcados son obligatorios.
+                </p>
+
+                <form id="form-contacto">
+                    <div class="contactos-formulario">
+
+                        <div class="campo-contacto">
+                            <label for="tipo-contacto">Tipo de contacto *</label>
+                            <select id="tipo-contacto" name="tipo" required>
+                                <option value="">Selecciona una opción</option>
+                                <option value="Cliente">Cliente</option>
+                                <option value="Proveedor">Proveedor</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="nombre-contacto">Nombre completo o empresa *</label>
+                            <input
+                                type="text"
+                                id="nombre-contacto"
+                                name="nombre"
+                                placeholder="Escribe el nombre"
+                                maxlength="120"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="telefono-contacto">Teléfono *</label>
+                            <input
+                                type="tel"
+                                id="telefono-contacto"
+                                name="telefono"
+                                placeholder="Número de contacto"
+                                maxlength="25"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-contacto">
+                            <label for="correo-contacto">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="correo-contacto"
+                                name="correo"
+                                placeholder="correo@ejemplo.com"
+                                maxlength="120"
+                            >
+                        </div>
+
+                        <div class="campo-contacto contacto-completo">
+                            <label for="direccion-contacto">Dirección</label>
+                            <input
+                                type="text"
+                                id="direccion-contacto"
+                                name="direccion"
+                                placeholder="Dirección del contacto"
+                                maxlength="180"
+                            >
+                        </div>
+
+                        <div class="campo-contacto contacto-completo">
+                            <label for="observaciones-contacto">Observaciones</label>
+                            <textarea
+                                id="observaciones-contacto"
+                                name="observaciones"
+                                placeholder="Información adicional (opcional)"
+                                maxlength="500"
+                            ></textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="contactos-botones">
+                        <button
+                            type="submit"
+                            class="contacto-boton contacto-guardar"
+                            id="boton-guardar-contacto"
+                        >
+                            Guardar contacto
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="contacto-boton contacto-limpiar"
+                        >
+                            Limpiar formulario
+                        </button>
+                    </div>
+
+                    <div
+                        id="mensaje-contactos"
+                        class="contactos-mensaje"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </section>
+
+            <section class="contactos-panel">
+                <h2>Directorio de contactos</h2>
+                <p class="contactos-ayuda">
+                    Busca, consulta y organiza los contactos registrados.
+                </p>
+
+                <div class="contactos-filtros">
+                    <input
+                        type="search"
+                        id="buscar-contacto"
+                        placeholder="Buscar por nombre o teléfono..."
+                        aria-label="Buscar contacto"
+                    >
+
+                    <select id="filtro-tipo-contacto" aria-label="Filtrar por tipo">
+                        <option value="">Todos los contactos</option>
+                        <option value="Cliente">Solo clientes</option>
+                        <option value="Proveedor">Solo proveedores</option>
+                    </select>
+                </div>
+
+                <div class="contactos-tabla-contenedor">
+                    <table class="contactos-tabla">
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Correo</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-contactos">
+                            <tr>
+                                <td colspan="6" style="text-align:center; padding:24px;">
+                                    Los contactos registrados aparecerán aquí.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="produccion-pie">
+                Quesera Don Juan · Calidad, tradición y compromiso.
+            </footer>
+
+        </div>
+    </main>
+
+</body>
+</html>

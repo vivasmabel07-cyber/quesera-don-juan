@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | Quesera Don Juan</title>
+
+    <link rel="stylesheet" href="./estilos.css">
+
+    <style>
+       :root {
+            --verde: #315c46;
+            --verde-oscuro: #234532;
+            --verde-claro: #e6efdf;
+            --crema: #f5f1e7;
+            --blanco: #ffffff;
+            --cafe: #8b6546;
+            --texto: #333b34;
+            --gris: #737a72;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f8f5;
+            color: var(--texto);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .pagina-nosotros {
+            min-height: 100vh;
+        }
+
+        .barra-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 7%;
+            background: var(--blanco);
+            border-bottom: 1px solid #e7e8e1;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--verde);
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo {
+            display: grid;
+            place-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: var(--verde);
+            color: white;
+            font-size: 25px;
+        }
+
+        .navegacion {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navegacion a {
+            color: #4c554d;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .navegacion a:hover,
+        .navegacion a.activo {
+            color: var(--verde);
+        }
+
+        .portada {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            align-items: center;
+            gap: 35px;
+            padding: 65px 7%;
+            background: linear-gradient(125deg, #244b36, #527653);
+            color: white;
+        }
+
+        .portada-contenido {
+            max-width: 650px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 25px;
+            color: #f2edcf;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .portada h1 {
+            margin: 22px 0 15px;
+            font-size: clamp(34px, 4vw, 53px);
+            line-height: 1.13;
+        }
+
+        .portada p {
+            max-width: 570px;
+            color: #edf2e9;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .boton-portada {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 13px 22px;
+            border-radius: 9px;
+            background: #f5f1e7;
+            color: var(--verde-oscuro);
+            font-weight: bold;
+        }
+
+        .portada-imagen {
+            min-height: 290px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .portada-imagen img {
+            width: 100%;
+            max-width: 430px;
+            height: 290px;
+            object-fit: cover;
+            border: 7px solid rgba(255,255,255,.18);
+            border-radius: 28px;
+            box-shadow: 0 18px 40px rgba(0,0,0,.2);
+        }
+
+        .seccion {
+            padding: 65px 7%;
+        }
+
+        .encabezado-seccion {
+            max-width: 700px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .encabezado-seccion span {
+            color: var(--cafe);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .encabezado-seccion h2 {
+            margin: 12px 0;
+            color: var(--verde-oscuro);
+            font-size: clamp(26px, 3vw, 36px);
+        }
+
+        .encabezado-seccion p {
+            color: var(--gris);
+            line-height: 1.8;
+        }
+
+        .presentacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 35px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .presentacion-imagen img {
+            width: 100%;
+            min-height: 280px;
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .presentacion-texto h2 {
+            color: var(--verde-oscuro);
+            font-size: 30px;
+        }
+
+        .presentacion-texto p {
+            color: #626a62;
+            line-height: 1.9;
+        }
+
+        .tarjetas-informacion {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 1150px;
+            margin: 35px auto 0;
+        }
+
+        .tarjeta-informacion {
+            padding: 28px;
+            border: 1px solid #e5e8de;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 5px 18px rgba(35,69,50,.05);
+        }
+
+        .icono-informacion {
+            display: grid;
+            place-items: center;
+            width: 53px;
+            height: 53px;
+            border-radius: 15px;
+            background: var(--verde-claro);
+            font-size: 27px;
+        }
+
+        .tarjeta-informacion h3 {
+            color: var(--verde);
+            font-size: 22px;
+        }
+
+        .tarjeta-informacion p {
+            color: var(--gris);
+            line-height: 1.8;
+        }
+
+        .seccion-valores {
+            background: var(--crema);
+        }
+
+        .rejilla-valores {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .valor {
+            padding: 24px 18px;
+            border-radius: 16px;
+            background: white;
+            text-align: center;
+        }
+
+        .valor .icono {
+            font-size: 32px;
+        }
+
+        .valor h3 {
+            margin-bottom: 8px;
+            color: var(--verde);
+        }
+
+        .valor p {
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .seccion-equipo {
+            background: #fff;
+        }
+
+        .rejilla-equipo {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .tarjeta-persona {
+            overflow: hidden;
+            border: 1px solid #e8e9e2;
+            border-radius: 18px;
+            background: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,.045);
+            text-align: center;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .tarjeta-persona:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(35,69,50,.12);
+        }
+
+        .franja-persona {
+            height: 65px;
+            background: linear-gradient(120deg, #315c46, #91a87c);
+        }
+
+        .avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 112px;
+            height: 112px;
+            margin: -43px auto 14px;
+            overflow: hidden;
+            border: 5px solid white;
+            border-radius: 50%;
+            background: #e6efdf;
+            box-shadow: 0 4px 12px rgba(0,0,0,.09);
+            font-size: 58px;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .iniciales {
+            color: var(--verde);
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .informacion-persona {
+            padding: 0 20px 25px;
+        }
+
+        .informacion-persona h3 {
+            margin: 8px 0;
+            color: var(--verde-oscuro);
+            font-size: 18px;
+        }
+
+        .cargo {
+            display: inline-block;
+            margin: 5px 0 12px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: var(--verde-claro);
+            color: var(--verde);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .informacion-persona p {
+            margin: 0;
+            color: var(--gris);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .tarjeta-desarrolladora {
+            border: 2px solid #a6b991;
+        }
+
+        .tarjeta-desarrolladora .franja-persona {
+            background: linear-gradient(120deg, #76513a, #c5a57d);
+        }
+
+        .tarjeta-desarrolladora .cargo {
+            background: #f1e6d7;
+            color: #76513a;
+        }
+
+        .compromiso {
+            padding: 45px 7%;
+            background: var(--verde-oscuro);
+            color: white;
+            text-align: center;
+        }
+
+        .compromiso h2 {
+            margin-top: 0;
+            font-size: 29px;
+        }
+
+        .compromiso p {
+            max-width: 780px;
+            margin: auto;
+            color: #e7eee5;
+            line-height: 1.9;
+        }
+
+        footer {
+            padding: 25px 7%;
+            background: #192f22;
+            color: #e6ece4;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .portada {
+                grid-template-columns: 1fr;
+                padding-top: 45px;
+            }
+
+            .portada-imagen {
+                min-height: auto;
+            }
+
+            .portada-imagen img {
+                height: 250px;
+            }
+
+            .rejilla-valores {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .rejilla-equipo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .barra-superior {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .navegacion {
+                gap: 13px;
+            }
+
+            .navegacion a {
+                font-size: 13px;
+            }
+
+            .portada,
+            .seccion {
+                padding: 38px 5%;
+            }
+
+            .presentacion,
+            .tarjetas-informacion {
+                grid-template-columns: 1fr;
+            }
+
+            .rejilla-valores,
+            .rejilla-equipo {
+                grid-template-columns: 1fr;
+            }
+
+            .portada-imagen img {
+                height: 220px;
+            }
+        }
+        .presentacion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.presentacion-imagen {
+    width: 100%;
+    max-width: 650px;
+}
+
+.presentacion-texto {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.presentacion-texto h2 {
+    text-align: center;
+}
+
+.presentacion-texto p {
+    text-align: center;
+    line-height: 1.9;
+}
+    </style>
+</head>
+
+<body>
+<div class="pagina-nosotros">
+
+    <header class="barra-superior">
+        <a class="marca" href="./index.html">
+            <span class="logo">🧀</span>
+            <span>Quesera Don Juan</span>
+        </a>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="./index.html">Inicio</a>
+            <a href="./productos.html">Productos</a>
+            <a href="./nosotros.html" class="activo">Nosotros</a>
+            <a href="./contactos.html">Contactos</a>
+            <a href="./login.html">Ingresar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portada">
+            <div class="portada-contenido">
+                <span class="etiqueta">Tradición y calidad</span>
+
+                <h1>El sabor de lo natural, hecho con dedicación</h1>
+
+                <p>
+                    En Quesera Don Juan creemos que los mejores productos
+                    nacen del trabajo honesto, el cuidado de cada detalle
+                    y el compromiso con nuestros clientes.
+                </p>
+
+                <a href="./productos.html" class="boton-portada">
+                    Conocer nuestros productos →
+                </a>
+            </div>
+
+            <div class="portada-imagen">
+                <img
+                    src="./Imagenes/quesos-portada.jpg"
+                    alt="Variedad de quesos artesanales"
+                    onerror="this.style.display='none';"
+                >
+            </div>
+        </section>
+
+        <section class="seccion">
+            <div class="presentacion">
+                <div class="presentacion-imagen">
+                    <img
+                        src="./Imagenes/quesos-artesanales.jpg"
+                        alt="Productos lácteos de la quesera"
+                        onerror="this.style.display='none';"
+                    >
+                </div>
+
+                <div class="presentacion-texto">
+                    <span class="etiqueta"
+                          style="background:#e6efdf;color:#315c46;border:0">
+                        Nuestra historia
+                    </span>
+
+                    <h2>¿Quiénes somos?</h2>
+
+                    <p>
+                        Somos Quesera Don Juan, un proyecto dedicado a la
+                        elaboración, organización y comercialización de
+                        productos lácteos. Queremos ofrecer una atención
+                        cercana y productos que acompañen a las familias
+                        en su día a día.
+                    </p>
+
+                    <p>
+                        Nuestra aplicación busca facilitar el manejo de
+                        productos, inventario, producción, ventas y
+                        contactos, ayudando a mantener la información
+                        organizada en un solo lugar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="tarjetas-informacion">
+                <article class="tarjeta-informacion">
+                    <div class="icono-informacion">🎯</div>
+                    <h3>Nuestra misión</h3>
+                    <p>
+                        Ofrecer productos lácteos de calidad y brindar
+                        una atención amable, mientras mejoramos la
+                        organización de los procesos de la quesera mediante
+                        herramientas tecnológicas sencillas.
+                    </p>
+                </article>
+
+                <article class="tarjeta-informacion">
+                    <div class="icono-informacion">🌱</div>
+                    <h3>Nuestra visión</h3>
+                    <p>
+                        Crecer como una quesera reconocida por su
+                        compromiso, responsabilidad y calidad, incorporando
+                        herramientas que faciliten el trabajo diario y
+                        la atención a nuestros clientes.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion seccion-valores">
+            <div class="encabezado-seccion">
+                <span>Lo que nos representa</span>
+                <h2>Nuestros valores</h2>
+                <p>
+                    Son los principios que orientan nuestro trabajo
+                    y la forma en que atendemos a cada cliente.
+                </p>
+            </div>
+
+            <div class="rejilla-valores">
+                <article class="valor">
+                    <div class="icono">🤝</div>
+                    <h3>Responsabilidad</h3>
+                    <p>Cumplimos nuestros compromisos y cuidamos cada proceso.</p>
+                </article>
+
+                <article class="valor">
+                    <div class="icono">💚</div>
+                    <h3>Calidad</h3>
+                    <p>Nos esforzamos por ofrecer productos bien elaborados.</p>
+                </article>
+
+                <article class="valor">
+                    <div class="icono">😊</div>
+                    <h3>Respeto</h3>
+                    <p>Tratamos a las personas con amabilidad y consideración.</p>
+                </article>
+
+                <article class="valor">
+                    <div class="icono">🌿</div>
+                    <h3>Compromiso</h3>
+                    <p>Trabajamos cada día para mejorar nuestro servicio.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion seccion-equipo" id="equipo">
+            <div class="encabezado-seccion">
+                <span>Las personas detrás del proyecto</span>
+                <h2>Conoce nuestro equipo</h2>
+                <p>
+                    Cada rol cumple una función importante para el
+                    funcionamiento de Quesera Don Juan y su aplicación.
+                </p>
+            </div>
+
+            <div class="rejilla-equipo">
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar del gerente">👨🏻‍💼</div>
+                    <div class="informacion-persona">
+                        <h3>Carlos Andrés Ramírez</h3>
+                        <span class="cargo">Gerente general</span>
+                        <p>
+                            Orienta el funcionamiento del negocio y
+                            apoya la toma de decisiones.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar de la directora">👩🏻‍💼</div>
+                    <div class="informacion-persona">
+                        <h3>Diana Marcela Torres</h3>
+                        <span class="cargo">Directora</span>
+                        <p>
+                            Coordina las actividades y acompaña el
+                            cumplimiento de los objetivos.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar del administrador">👨🏻</div>
+                    <div class="informacion-persona">
+                        <h3>Andrés Felipe Moreno</h3>
+                        <span class="cargo">Administrador</span>
+                        <p>
+                            Apoya la organización de los productos,
+                            el inventario y los registros.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar del empleado">👨🏽‍🔧</div>
+                    <div class="informacion-persona">
+                        <h3>Juan Sebastián López</h3>
+                        <span class="cargo">Empleado</span>
+                        <p>
+                            Colabora con las actividades operativas
+                            y el cuidado de los productos.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar de la vendedora">👩🏽‍💼</div>
+                    <div class="informacion-persona">
+                        <h3>Laura Camila Herrera</h3>
+                        <span class="cargo">Vendedora</span>
+                        <p>
+                            Atiende a los clientes y apoya el registro
+                            y seguimiento de las ventas.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona">
+                    <div class="franja-persona"></div>
+                    <div class="avatar" aria-label="Avatar del cliente">🧑🏻</div>
+                    <div class="informacion-persona">
+                        <h3>Mateo David Castillo</h3>
+                        <span class="cargo">Cliente</span>
+                        <p>
+                            Representa a las personas que buscan
+                            conocer y adquirir nuestros productos.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tarjeta-persona tarjeta-desarrolladora">
+                    <div class="franja-persona"></div>
+
+                    <!-- Avatar provisional de Mabel, sin gafas -->
+                    <div class="avatar" aria-label="Avatar de Mabel, desarrolladora">
+                        <span class="iniciales">MV</span>
+                    </div>
+
+                    <div class="informacion-persona">
+                        <h3>Mabel Vivas</h3>
+                        <span class="cargo">Desarrolladora de la aplicación</span>
+                        <p>
+                            Diseñó y desarrolló la aplicación Quesera Don Juan
+                            como parte de su proceso de formación.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="compromiso">
+            <h2>Nuestro compromiso contigo</h2>
+            <p>
+                En Quesera Don Juan valoramos la confianza de nuestros
+                clientes. Seguimos trabajando para brindar una mejor
+                experiencia, mantener la información organizada y
+                ofrecer un servicio cercano y responsable.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <strong>Quesera Don Juan</strong><br>
+        Tradición, calidad y compromiso.<br>
+        © 2026 Quesera Don Juan. Todos los derechos reservados.
+    </footer>
+
+</div>
+</body>
+</html>

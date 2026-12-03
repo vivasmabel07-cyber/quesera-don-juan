@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="./App.js" defer></script> 
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .catalogo-quesos {
+            margin-bottom: 35px;
+        }
+
+        .titulo-catalogo {
+            margin-bottom: 20px;
+        }
+
+        .rejilla-quesos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .queso-card {
+            overflow: hidden;
+            border-radius: 14px;
+            background: #fffdf8;
+            border: 1px solid #e0d6c6;
+            box-shadow: 0 3px 10px rgba(50, 35, 20, .08);
+        }
+
+        .queso-card > img {
+            width: 100%;
+            height: 190px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .queso-info {
+            padding: 16px;
+        }
+
+        .queso-info h3 {
+            margin: 0 0 9px;
+        }
+
+        .queso-info p {
+            line-height: 1.5;
+        }
+
+        .precio-queso {
+            display: block;
+            margin: 12px 0;
+            font-weight: bold;
+            color: #284b36;
+        }
+
+        .acciones-compra {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .selector-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .cantidad-menos,
+        .cantidad-mas,
+        .boton-comprar,
+        .boton-detalles {
+            border: 0;
+            border-radius: 7px;
+            padding: 9px 12px;
+            cursor: pointer;
+        }
+
+        .cantidad-menos,
+        .cantidad-mas {
+            background: #e8dfcf;
+            color: #493326;
+            font-weight: bold;
+        }
+
+        .boton-comprar {
+            background: #284b36;
+            color: white;
+        }
+
+        .boton-detalles {
+            background: #755239;
+            color: white;
+        }
+
+        .panel {
+            margin: 25px 0;
+        }
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .tabla-productos {
+            width: 100%;
+            min-width: 720px;
+            border-collapse: collapse;
+        }
+
+        .tabla-productos th,
+        .tabla-productos td {
+            padding: 12px;
+            border-bottom: 1px solid #ded3c1;
+            text-align: left;
+        }
+
+        .tabla-productos th {
+            background: #284b36;
+            color: white;
+        }
+
+        .formulario-producto {
+            margin-top: 18px;
+            padding: 22px;
+            border-radius: 12px;
+            background: #fffdf8;
+            border: 1px solid #ded3c1;
+        }
+
+        .campos-producto {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .campo-producto {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo-producto input,
+        .campo-producto select,
+        .campo-producto textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #cfc4b2;
+            border-radius: 7px;
+            font: inherit;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .acciones-formulario {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .boton-principal,
+        .boton-secundario,
+        .boton-eliminar {
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .boton-principal {
+            background: #284b36;
+            color: white;
+        }
+
+        .boton-secundario {
+            background: #e8dfcf;
+            color: #493326;
+        }
+
+        .boton-eliminar {
+            background: #a83232;
+            color: white;
+        }
+
+        #mensaje-productos {
+            margin: 12px 0;
+        }
+
+        @media (max-width: 600px) {
+            .campos-producto {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="barra-lateral">
+        <a class="marca" href="./index.html">
+            <span class="logo">🧀</span>
+            <span>Quesera Don Juan</span>
+        </a>
+<nav class="menu">
+    <a href="./index.html"><span>🏠</span> Inicio</a>
+    <a href="./productos.html" class="activo"><span>🧀</span> Productos</a>
+    <a href="./inventario.html"><span>📦</span> Inventario</a>
+    <a href="./produccion.html"><span>🥛</span> Producción</a>
+    <a href="./ventas.html"><span>🛒</span> Ventas</a>
+    <a href="./contactos.html"><span>👥</span> Contactos</a>
+    <a href="./reportes.html"><span>📊</span> Reportes</a>
+    <a href="./nosotros.html"><span>ℹ️</span> Nosotros</a>
+</nav>
+
+        <div class="pie-menu">
+            <p>🧀 Calidad y tradición</p>
+        </div>
+    </aside>
+
+    <main class="contenido-principal contenido">
+
+        <header class="encabezado-pagina">
+            <h1>Nuestros productos</h1>
+            <p>Descubre los sabores tradicionales de Quesera Don Juan.</p>
+        </header>
+
+        <section class="catalogo-quesos">
+            <div class="titulo-catalogo">
+                <h2>Catálogo de quesos y derivados</h2>
+                <p>Consulta nuestros productos y sus precios registrados.</p>
+            </div>
+
+            <div class="rejilla-quesos">
+
+                <article class="queso-card">
+                    <img src="./Imagenes/cuajada.jpg" alt="Cuajada" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Cuajada</h3>
+                        <p>Producto lácteo fresco, suave y tradicional.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso 7 cueros.jpg" alt="Queso siete cueros" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso 7 cueros</h3>
+                        <p>Queso tradicional de textura elástica.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso azul.jpg" alt="Queso azul" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso azul</h3>
+                        <p>Queso de sabor intenso y carácter especial.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso brie.jpg" alt="Queso brie" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso brie</h3>
+                        <p>Queso suave y cremoso.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso cheddar.jpg" alt="Queso cheddar" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso cheddar</h3>
+                        <p>Ideal para sándwiches y preparaciones calientes.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso holandes.jpg" alt="Queso holandés" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso holandés</h3>
+                        <p>Queso de sabor equilibrado y textura firme.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso mozzarella.jpg" alt="Queso mozzarella" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso mozzarella</h3>
+                        <p>Perfecto para pizzas y recetas gratinadas.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso parmesano.jpg" alt="Queso parmesano" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso parmesano</h3>
+                        <p>Queso de sabor pronunciado, ideal para pastas.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/queso pera.jpg" alt="Queso pera" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Queso pera</h3>
+                        <p>Queso fresco, suave y fácil de disfrutar.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/suero.webp" alt="Suero costeño" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Suero costeño</h3>
+                        <p>Acompañamiento cremoso de tradición costeña.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/mantequilla.webp" alt="Mantequilla" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Mantequilla</h3>
+                        <p>Un clásico para acompañar tus comidas.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                <article class="queso-card">
+                    <img src="./Imagenes/yogurt.webp" alt="Yogurt Griego" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Yogurt Griego</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                 <article class="queso-card">
+                    <img src="./Imagenes/yogurt de fresa.jpg" alt="Yogurt de Fresa" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Yogurt de Fresa</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso" data-precio-base="15000">Precio: $15.000 COP</span>
+                    </div>
+                </article>
+            
+                <article class="queso-card">
+                    <img src="./Imagenes/yogurt de mora.jpg" alt="Yogurt de Mora" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Yogurt de Mora</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso" data-precio-base="15000">Precio: $15.000 COP</span>
+                    </div>
+                </article>
+
+                 <article class="queso-card">
+                    <img src="./Imagenes/yogurt de melocoton.jpg" alt="Yogurt de Melocotón" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Yogurt de Melocotón</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso" data-precio-base="15000">Precio: $15.000 COP</span>
+                    </div>
+                </article>
+
+                 <article class="queso-card">
+                    <img src="./Imagenes/yogurt de guanabana.jpg" alt="Yogurt de Guanabana" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Yogurt de Guanabana</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso" data-precio-base="15000">Precio: $15.000 COP</span>
+                    </div>
+                </article>
+            
+                   <article class="queso-card">
+                    <img src="./Imagenes/kumis.webp" alt="Kumis" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Kumis</h3>
+                        <p>Producto lácteo para disfrutar a cualquier hora.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                   </article>
+
+                  <article class="queso-card">
+                    <img src="./Imagenes/leche.jpg" alt="Leche" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Leche</h3>
+                        <p> Disfruta esta deliciosa leche para acompañar tus desayunos.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/crema de leche.jpg" alt="Crema de leche" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Crema de leche</h3>
+                        <p>Para hacer postres deliciosos.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/nata de leche.jpg" alt="Nata de leche" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Nata de leche</h3>
+                        <p>Acompaña tus galletas preferidas.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/dulce de leche.jpg" alt="Dulce de leche" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Dulce de leche</h3>
+                        <p>Producto para acompañar tus postres.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/leche condensada.jpg" alt="Leche condensada" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Leche condensada</h3>
+                        <p>Para tus recetas dulces.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/helado.jpg" alt="Helado" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Helado</h3>
+                        <p>Para comer con gusto.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+
+                   <article class="queso-card">
+                    <img src="./Imagenes/requeson.jpg" alt="Requeson" loading="lazy">
+                    <div class="queso-info">
+                        <h3>Requeson</h3>
+                        <p>Acompaña tus postres.</p>
+                        <span class="precio-queso">Precio por consultar</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="encabezado-pagina">
+                <h2>Administrar productos</h2>
+                <p>Registra aquí los productos que también utilizarás en Producción.</p>
+                <button type="button" id="btn-nuevo-producto" class="boton-principal">
+                    + Registrar producto
+                </button>
+            </div>
+
+            <div class="acciones-formulario" style="margin-top: 16px; margin-bottom: 12px;">
+                <label for="archivo-excel-precios" style="font-weight: 600;">
+                    Importar productos desde Excel
+                </label>
+
+                <input
+                    type="file"
+                    id="archivo-excel-precios"
+                    accept=".xlsx,.xls,.csv"
+                >
+
+                <button
+                    type="button"
+                    id="btn-importar-excel"
+                    class="boton-principal">
+                    Importar Excel
+                </button>
+            </div>
+
+            <p id="mensaje-importar-excel" role="status"></p>
+            <p id="mensaje-productos" role="status"></p>
+
+            <form id="form-producto" class="formulario-producto" hidden>
+                <h3 id="titulo-formulario">Registrar nuevo producto</h3>
+
+                <div class="campos-producto">
+                    <div class="campo-producto">
+                        <label for="nombre-producto">Nombre del producto *</label>
+                        <input id="nombre-producto" type="text" required maxlength="100"
+                               placeholder="Ej. Queso campesino">
+                    </div>
+
+                    <div class="campo-producto">
+                        <label for="categoria-producto">Categoría *</label>
+                        <select id="categoria-producto" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="Quesos">Quesos</option>
+                            <option value="Leche">Leche</option>
+                            <option value="Yogures">Yogures</option>
+                            <option value="Cuajada">Cuajada</option>
+                            <option value="Mantequilla">Mantequilla</option>
+                            <option value="Crema de leche">Crema de leche</option>
+                            <option value="Suero">Suero</option>
+                            <option value="Otros derivados">Otros derivados</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-producto">
+                        <label for="cantidad-producto">Cantidad inicial *</label>
+                        <input id="cantidad-producto" type="number" min="0" step="0.01"
+                               value="0" required>
+                    </div>
+
+                    <div class="campo-producto">
+                        <label for="precio-producto">Precio unitario en pesos *</label>
+                        <input id="precio-producto" type="number" min="0" step="0.01"
+                               required placeholder="Ej. 12,000">
+                    </div>
+
+                    <div class="campo-producto campo-completo">
+                        <label for="descripcion-producto">Descripción</label>
+                        <textarea id="descripcion-producto" rows="3" maxlength="500"
+                                  placeholder="Presentación, peso o características"></textarea>
+                    </div>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button type="submit" class="boton-principal">Guardar producto</button>
+                    <button type="button" id="btn-cancelar-producto"
+                            class="boton-secundario">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Lista de precios e inventario</h2>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Cantidad</th>
+                            <th>Precio unitario</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-productos">
+                        <tr>
+                            <td colspan="6">Todavía no hay productos registrados.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Permite abrir el formulario sin depender de cambios en App.js.
+        document.addEventListener("DOMContentLoaded", function () {
+            const boton = document.getElementById("btn-nuevo-producto");
+            const formulario = document.getElementById("form-producto");
+            const nombre = document.getElementById("nombre-producto");
+
+            if (boton && formulario) {
+                boton.addEventListener("click", function () {
+                    formulario.hidden = false;
+                    if (nombre) nombre.focus();
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

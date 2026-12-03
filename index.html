@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#005b6c">
+    <title>Inicio | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+</head>
+<body>
+
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">QJ</span>
+            <span>
+                <h1>Quesera Don Juan</h1>
+                <small>Gestión del negocio</small>
+            </span>
+        </a>
+
+        <nav class="menu" aria-label="Menú principal">
+            <a class="activo" href="index.html">
+                <span class="menu-icono">⌂</span> Inicio
+            </a>
+            <a href="productos.html">
+                <span class="menu-icono">🧀</span> Productos
+            </a>
+            <a href="inventario.html">
+                <span class="menu-icono">📦</span> Inventario
+            </a>
+            <a href="produccion.html">
+                <span class="menu-icono">🥛</span> Producción
+            </a>
+            <a href="ventas.html">
+                <span class="menu-icono">🛒</span> Ventas
+            </a>
+            <a href="Contactos.html">
+                <span class="menu-icono">👥</span> Contactos
+            </a>
+            <a href="reportes.html">
+                <span class="menu-icono">📊</span> Reportes
+            </a>
+            <a href="nosotros.html">
+                <span class="menu-icono">ℹ</span> Nosotros
+            </a>
+        </nav>
+
+        <div style="margin-top: auto; padding-top: 24px;">
+            <a href="login.html" style="color: #e8f2f2; font-size: 13px;">
+                ↪ Cerrar o cambiar usuario
+            </a>
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+
+        <header class="encabezado-pagina">
+            <div>
+                <h1>Panel principal</h1>
+                <p>Bienvenido a la gestión de Quesera Don Juan.</p>
+            </div>
+            <div class="avatar" aria-label="Quesera Don Juan">QJ</div>
+        </header>
+
+        <section class="portada-nosotros">
+            <h2>Bienvenido a nuestra quesera</h2>
+            <p>
+                Administra tus productos lácteos, controla las existencias,
+                registra las ventas y organiza la información de tu negocio
+                desde un solo lugar.
+            </p>
+        </section>
+
+        <section class="seccion">
+            <h2 class="seccion-titulo">Resumen del negocio</h2>
+
+            <div class="tarjetas-resumen">
+                <article class="tarjeta-resumen">
+                    <div class="icono-resumen">🧀</div>
+                    <p>Productos registrados</p>
+                    <h2 id="total-productos">0</h2>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <div class="icono-resumen">📦</div>
+                    <p>Unidades en inventario</p>
+                    <h2 id="total-unidades">0</h2>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <div class="icono-resumen">👥</div>
+                    <p>Contactos registrados</p>
+                    <h2 id="total-contactos">0</h2>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <div class="icono-resumen">💰</div>
+                    <p>Valor de ventas registradas</p>
+                    <h2 id="total-ventas">$ 0</h2>
+                </article>
+            </div>
+        </section>
+
+        <section class="seccion">
+            <h2 class="seccion-titulo">Accesos rápidos</h2>
+
+            <div class="tarjetas-acceso">
+
+                <a class="tarjeta-modulo" href="productos.html">
+                    <div class="icono-modulo">🧀</div>
+                    <h3>Productos</h3>
+                    <p>Registra nuevos productos, consulta precios y actualiza la información.</p>
+                </a>
+
+                <a class="tarjeta-modulo" href="inventario.html">
+                    <div class="icono-modulo">📦</div>
+                    <h3>Inventario</h3>
+                    <p>Consulta las cantidades disponibles y revisa las existencias.</p>
+                </a>
+
+                <a class="tarjeta-modulo" href="ventas.html">
+                    <div class="icono-modulo">🛒</div>
+                    <h3>Registrar venta</h3>
+                    <p>Registra una venta y actualiza las cantidades del inventario.</p>
+                </a>
+
+                <a class="tarjeta-modulo" href="contactos.html">
+                    <div class="icono-modulo">👥</div>
+                    <h3>Contactos</h3>
+                    <p>Organiza la información de clientes y proveedores.</p>
+                </a>
+
+                <a class="tarjeta-modulo" href="produccion.html">
+                    <div class="icono-modulo">⚙</div>
+                    <h3>Producción</h3>
+                    <p>Consulta las etapas del proceso de elaboración de los productos.</p>
+                </a>
+
+                <a class="tarjeta-modulo" href="reportes.html">
+                    <div class="icono-modulo">📊</div>
+                    <h3>Reportes</h3>
+                    <p>Consulta un resumen de los productos y las existencias registradas.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="panel" style="margin-top: 25px;">
+            <h2 class="seccion-titulo">Información del sistema</h2>
+            <p class="texto-secundario">
+                Esta aplicación guarda los datos en el navegador de este equipo.
+                Para evitar perder la información, no borres los datos del sitio
+                ni cambies de navegador sin hacer una copia de seguridad.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

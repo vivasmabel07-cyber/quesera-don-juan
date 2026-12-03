@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+
+    <style>
+        .bienvenida-inventario {
+            margin-bottom: 25px;
+            padding: 25px;
+            border: 1px solid #e3d7c5;
+            border-radius: 12px;
+            background: #efe2cd;
+        }
+
+        .bienvenida-inventario h2 {
+            margin-top: 0;
+            color: #493326;
+        }
+
+        .resumen-inventario {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .dato-inventario {
+            padding: 20px;
+            border: 1px solid #e3d7c5;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(65, 45, 28, 0.08);
+        }
+
+        .dato-inventario p {
+            margin: 0 0 8px;
+            color: #766f67;
+        }
+
+        .dato-inventario strong {
+            color: #284b36;
+            font-size: 26px;
+        }
+
+        .estado-inventario {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e8f2e6;
+            color: #284b36;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .ayuda-inventario {
+            margin-top: 20px;
+            padding: 15px;
+            border-left: 4px solid #755239;
+            border-radius: 6px;
+            background: #f4ede2;
+            color: #493326;
+        }
+
+        @media (max-width: 760px) {
+            .resumen-inventario {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">QJ</span>
+            <span>
+                <strong>Quesera Don Juan</strong>
+                <small style="display:block; font-size:12px; font-weight:normal;">
+                    Sistema de gestión
+                </small>
+            </span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">⌂ Inicio</a>
+            <a href="productos.html">🧀 Productos</a>
+            <a class="activo" aria-current="page" href="inventario.html">📦 Inventario</a>
+            <a href="produccion.html">🥛 Producción</a>
+            <a href="ventas.html">🛒 Ventas</a>
+            <a href="contactos.html">👥 Contactos</a>
+            <a href="reportes.html">📊 Reportes</a>
+            <a href="nosotros.html">🏡 Nosotros</a>
+        </nav>
+
+        <div class="pie-menu">
+            Organización y calidad<br>
+            en cada producto
+        </div>
+    </aside>
+
+    <main class="contenido">
+        <header class="encabezado-pagina">
+            <div>
+                <p class="etiqueta">CONTROL DE EXISTENCIAS</p>
+                <h1>Inventario</h1>
+                <p>Consulta las cantidades y los precios de tus productos.</p>
+            </div>
+            <span class="avatar">QJ</span>
+        </header>
+
+        <section class="bienvenida-inventario">
+            <h2>Inventario de la quesera</h2>
+            <p>
+                Aquí puedes revisar los productos registrados y las cantidades
+                disponibles. Cuando registres una venta, el inventario se
+                actualizará automáticamente si la función está habilitada.
+            </p>
+        </section>
+
+        <section class="resumen-inventario">
+            <article class="dato-inventario">
+                <p>Productos registrados</p>
+                <strong id="total-productos">0</strong>
+            </article>
+
+            <article class="dato-inventario">
+                <p>Unidades disponibles</p>
+                <strong id="total-unidades">0</strong>
+            </article>
+
+            <article class="dato-inventario">
+                <p>Control de existencias</p>
+                <span class="estado-inventario">Inventario local</span>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Existencias de productos</h2>
+            <p>
+                Los datos de esta tabla corresponden a los productos que hayas
+                registrado en la sección Productos.
+            </p>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Cantidad disponible</th>
+                            <th>Precio unitario</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-inventario">
+                        <tr>
+                            <td colspan="5">Cargando inventario...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="ayuda-inventario">
+                <strong>Importante:</strong>
+                para agregar o modificar productos, entra a la sección
+                <a href="productos.html">Productos</a>. Si registras una venta,
+                verifica que haya existencias suficientes.
+            </div>
+        </section>
+
+        <footer class="pie-pagina">
+            Quesera Don Juan · Control de inventario
+        </footer>
+    </main>
+</body>
+</html>

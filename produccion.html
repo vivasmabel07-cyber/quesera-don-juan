@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producción | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+</head>
+
+<body>
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">QJ</span>
+            <span>
+                <strong>Quesera Don Juan</strong>
+                <small>Sistema de gestión</small>
+            </span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">⌂ Inicio</a>
+            <a href="productos.html">🧀 Productos</a>
+            <a href="inventario.html">📦 Inventario</a>
+            <a class="activo" href="produccion.html">🥛 Producción</a>
+            <a href="ventas.html">🛒 Ventas</a>
+            <a href="contactos.html">👥 Contactos</a>
+            <a href="reportes.html">📊 Reportes</a>
+            <a href="nosotros.html">🏡 Nosotros</a>
+        </nav>
+
+        <div class="pie-menu">
+            Organización y calidad<br>
+            en cada producto
+        </div>
+    </aside>
+
+    <main class="contenido-principal">
+        <header class="encabezado-pagina">
+            <div>
+                <p class="etiqueta">CONTROL DE ELABORACIÓN</p>
+                <h1>Producción</h1>
+                <p>Planifica, registra y consulta la producción de la quesera.</p>
+            </div>
+            <span class="avatar">QJ</span>
+        </header>
+
+        <section class="panel">
+            <div class="titulo-panel">
+                <div>
+                    <h2>Registrar producción</h2>
+                    <p>Completa los datos del lote que deseas registrar.</p>
+                </div>
+            </div>
+
+            <form id="form-produccion" class="formulario">
+                <div class="campos">
+                    <div>
+                        <label for="producto-produccion">Producto</label>
+                        <select id="producto-produccion" required>
+                            <option value="">Selecciona un producto</option>
+                            <option value="Quesos">Quesos</option>
+                            <option value="Leche">Leche</option>
+                            <option value="Yogures">Yogures</option>
+                            <option value="Cuajada">Cuajada</option>
+                            <option value="Mantequilla">Mantequilla</option>
+                            <option value="Crema de Leche">Crema de leche</option>
+                            <option value="Suero">Suero</option>
+                             <option value="Otros Derivados">Otros Derivados</option>
+                        </select>
+                    </div>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="fecha-produccion">Fecha de producción</label>
+                        <input id="fecha-produccion" type="date" required>
+                    </div>
+
+                    <div>
+                        <label for="responsable-produccion">Responsable</label>
+                        <input
+                            id="responsable-produccion"
+                            type="text"
+                            placeholder="Nombre del responsable"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="etapa-produccion">Etapa del proceso</label>
+                        <select id="etapa-produccion" required>
+                            <option value="">Selecciona una etapa</option>
+                            <option value="Preparación">Preparación</option>
+                            <option value="Elaboración">Elaboración</option>
+                            <option value="Moldeado">Moldeado</option>
+                            <option value="Maduración">Maduración</option>
+                            <option value="Empaque">Empaque</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="cantidad-planificada">Cantidad planificada</label>
+                        <input
+                            id="cantidad-planificada"
+                            type="number"
+                            min="1"
+                            step="1"
+                            placeholder="Ej. 20"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="cantidad-obtenida">Cantidad obtenida</label>
+                        <input
+                            id="cantidad-obtenida"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value="0"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label for="estado-produccion">Estado</label>
+                        <select id="estado-produccion" required>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En proceso">En proceso</option>
+                            <option value="Terminada">Terminada</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-completo">
+                        <label for="observaciones-produccion">Observaciones</label>
+                        <textarea
+                            id="observaciones-produccion"
+                            rows="3"
+                            placeholder="Escribe observaciones sobre el lote..."
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="acciones-formulario">
+                    <button class="boton" type="submit">
+                        Guardar producción
+                    </button>
+                    <button class="boton-secundario" id="cancelar-produccion" type="reset">
+                        Limpiar formulario
+                    </button>
+                </div>
+            </form>
+
+            <p id="mensaje-produccion" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <div class="titulo">
+                <div>
+                    <h2>Producciones registradas</h2>
+                    <p>Consulta los lotes de producción registrados en el sistema.</p>
+                </div>
+            </div>
+            
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Producto</th>
+                            <th>Responsable</th>
+                            <th>Etapa</th>
+                            <th>Planificada</th>
+                            <th>Obtenida</th>
+                            <th>Estado</th>
+                            <th>Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-producciones">
+                        <tr>
+                            <td colspan="8">Cargando producciones...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

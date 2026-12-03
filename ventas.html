@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas | Quesera Don Juan</title>
+    <link rel="stylesheet" href="./estilos.css">
+    <script src="./App.js" defer></script>
+
+    <style>
+        .ventas-contenido {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .ventas-portada {
+            background: linear-gradient(135deg, #284b36, #496b4c);
+            color: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .ventas-portada h1 {
+            margin: 0 0 10px;
+            font-size: 29px;
+        }
+
+        .ventas-portada p {
+            margin: 0;
+            line-height: 1.7;
+            color: #f4eee3;
+        }
+
+        .ventas-resumen {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .venta-indicador {
+            background: #fff;
+            border: 1px solid #e6dac8;
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 4px 12px rgba(73, 51, 38, 0.05);
+        }
+
+        .venta-indicador span {
+            display: block;
+            color: #755239;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .venta-indicador strong {
+            color: #284b36;
+            font-size: 27px;
+            overflow-wrap: anywhere;
+        }
+
+        .ventas-panel {
+            background: #fff;
+            border: 1px solid #e6dac8;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .ventas-panel h2 {
+            color: #493326;
+            margin: 0 0 8px;
+            font-size: 22px;
+        }
+
+        .ventas-ayuda {
+            color: #755239;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .ventas-formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .campo-venta {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-venta label {
+            color: #493326;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .campo-venta input,
+        .campo-venta select {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #d8c8b5;
+            border-radius: 8px;
+            background: #fffdf9;
+            color: #493326;
+            font-size: 14px;
+        }
+
+        .campo-venta input:focus,
+        .campo-venta select:focus {
+            outline: 2px solid #496b4c;
+            outline-offset: 1px;
+        }
+
+        .venta-campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .venta-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .venta-boton {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .venta-boton-guardar {
+            background: #284b36;
+            color: white;
+        }
+
+        .venta-boton-limpiar {
+            background: #f2e8d8;
+            color: #493326;
+        }
+
+        .venta-boton:hover {
+            opacity: 0.9;
+        }
+
+        .ventas-tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .ventas-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .ventas-tabla th,
+        .ventas-tabla td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee4d8;
+            color: #493326;
+            font-size: 14px;
+        }
+
+        .ventas-tabla th {
+            background: #f8f2e7;
+            color: #284b36;
+            font-weight: 700;
+        }
+
+        .ventas-tabla tbody tr:hover {
+            background: #fffdf9;
+        }
+
+        .ventas-vacio {
+            text-align: center !important;
+            color: #755239 !important;
+            padding: 25px !important;
+        }
+
+        .ventas-mensaje {
+            display: none;
+            padding: 12px 15px;
+            margin-top: 18px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+
+        .ventas-mensaje.visible {
+            display: block;
+        }
+
+        .ventas-mensaje.error {
+            background: #fbe9e7;
+            color: #8a2921;
+        }
+
+        .ventas-mensaje.exito {
+            background: #e8f2e8;
+            color: #284b36;
+        }
+
+        @media (max-width: 800px) {
+            .ventas-resumen {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .ventas-portada {
+                padding: 22px;
+            }
+
+            .ventas-portada h1 {
+                font-size: 24px;
+            }
+
+            .ventas-panel {
+                padding: 18px;
+            }
+
+            .ventas-formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .venta-campo-completo {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="barra-lateral">
+        <a class="marca" href="index.html">
+            <span class="logo">🧀</span>
+            <span>Quesera Don Juan</span>
+        </a>
+
+        <nav class="menu">
+            <a href="index.html">🏠 Inicio</a>
+            <a href="productos.html">🧀 Productos</a>
+            <a href="inventario.html">📦 Inventario</a>
+            <a href="produccion.html">🥛 Producción</a>
+            <a class="activo" href="ventas.html">🛒 Ventas</a>
+            <a href="contactos.html">👥 Contactos</a>
+            <a href="reportes.html">📊 Reportes</a>
+            <a href="nosotros.html">ℹ️ Nosotros</a>
+        </nav>
+    </aside>
+
+    <main class="contenido-principal">
+        <div class="ventas-contenido">
+
+            <section class="ventas-portada">
+                <h1>Gestión de ventas</h1>
+                <p>
+                    Registra las ventas de la Quesera Don Juan, consulta
+                    los movimientos realizados y lleva un mejor control
+                    de los productos comercializados.
+                </p>
+            </section>
+
+            <section class="ventas-resumen">
+                <article class="venta-indicador">
+                    <span>Ventas registradas</span>
+                    <strong id="total-ventas">0</strong>
+                </article>
+
+                <article class="venta-indicador">
+                    <span>Unidades vendidas</span>
+                    <strong id="unidades-vendidas">0</strong>
+                </article>
+
+                <article class="venta-indicador">
+                    <span>Valor de las ventas</span>
+                    <strong id="valor-ventas">$ 0</strong>
+                </article>
+            </section>
+
+            <section class="ventas-panel">
+                <h2>Registrar una venta</h2>
+                <p class="ventas-ayuda">
+                    Completa los datos solicitados para registrar
+                    una venta.
+                </p>
+
+                <form id="form-venta">
+                    <div class="ventas-formulario">
+
+                        <div class="campo-venta">
+                            <label for="fecha-venta">Fecha de venta</label>
+                            <input
+                                type="date"
+                                id="fecha-venta"
+                                name="fecha"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-venta">
+                            <label for="cliente-venta">Nombre del cliente</label>
+                            <input
+                                type="text"
+                                id="cliente-venta"
+                                name="cliente"
+                                placeholder="Nombre del cliente"
+                                maxlength="100"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-venta">
+                            <label for="producto-venta">Producto</label>
+                            <select id="producto-venta" name="producto" required>
+                                <option value="">Selecciona un producto</option>
+                                <option value="tipo:queso">Queso</option>
+                                <option value="tipo:suero">Suero</option>
+                                <option value="tipo:mantequilla">Mantequilla</option>
+                                <option value="tipo:yogur">Yogur</option>
+                            </select>
+                    
+                        </div>
+
+                        <div class="campo-venta">
+                            <label for="cantidad-venta">Cantidad</label>
+                            <input
+                                type="number"
+                                id="cantidad-venta"
+                                name="cantidad"
+                                min="1"
+                                step="1"
+                                placeholder="Ejemplo: 2"
+                                required
+                            >
+                        </div>
+
+                        <div class="campo-venta">
+                            <label for="precio-venta">Precio unitario (COP)</label>
+                            <input
+                                type="number"
+                                id="precio-venta"
+                                name="precio"
+                                min="0"
+                                step="1"
+                                placeholder="Ejemplo: 15000"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="campo-venta">
+                            <label for="metodo-pago">Método de pago</label>
+                            <select id="metodo-pago" name="metodoPago" required>
+                                <option value="">Selecciona el método</option>
+                                <option value="Efectivo">Efectivo</option>
+                                <option value="Transferencia">Transferencia</option>
+                                <option value="Tarjeta">Tarjeta</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="venta-botones">
+                        <button
+                            type="submit"
+                            class="venta-boton venta-boton-guardar"
+                        >
+                            Registrar venta
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="venta-boton venta-boton-limpiar"
+                        >
+                            Limpiar formulario
+                        </button>
+                    </div>
+
+                    <div
+                        id="mensaje-venta"
+                        class="ventas-mensaje"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+                </form>
+            </section>
+
+            <section class="ventas-panel">
+                <h2>Historial de ventas</h2>
+                <p class="ventas-ayuda">
+                    Consulta las ventas registradas en el sistema.
+                </p>
+
+                <div class="ventas-tabla-contenedor">
+                    <table class="ventas-tabla">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio unitario</th>
+                                <th>Total</th>
+                                <th>Pago</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="lista-ventas">
+                            <tr>
+                                <td colspan="7" class="ventas-vacio">
+                                    Las ventas aparecerán aquí cuando
+                                    se registren.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer class="produccion-pie">
+                Quesera Don Juan · Calidad, tradición y compromiso.
+            </footer>
+
+        </div>
+    </main>
+
+    <script>
+        // Coloca automáticamente la fecha actual.
+        document.addEventListener("DOMContentLoaded", function () {
+            const campoFecha = document.getElementById("fecha-venta");
+
+            if (campoFecha && !campoFecha.value) {
+                const hoy = new Date();
+                const fechaLocal = new Date(
+                    hoy.getTime() - hoy.getTimezoneOffset() * 60000
+                ).toISOString().slice(0, 10);
+
+                campoFecha.value = fechaLocal;
+            }
+        });
+    </script>
+
+</body>
+</html>
